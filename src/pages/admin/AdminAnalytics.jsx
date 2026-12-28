@@ -27,6 +27,7 @@ const SOURCE_KEY_IDS = [
   'finance-calculator',
   'homepage-calculator',
   'consultation-modal',
+  'landing-3d-consultation',
   'partner-form',
 ]
 

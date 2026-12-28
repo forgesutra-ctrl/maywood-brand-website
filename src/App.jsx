@@ -34,6 +34,8 @@ import SpasSalons from './pages/products/SpasSalons'
 import RetailSpaces from './pages/products/RetailSpaces'
 import HotelsCafes from './pages/products/HotelsCafes'
 import NotFound from './pages/NotFound'
+import LegalPage from './pages/LegalPage'
+import { PrivacyPolicyContent, TermsAndConditionsContent } from './components/legal/LegalContent'
 
 function App() {
   useEffect(() => {
@@ -85,6 +87,22 @@ function App() {
           <Route path="team" element={<Team />} />
           <Route path="awards-certifications" element={<AwardsCertifications />} />
           <Route path="about-us" element={<Navigate to="/about" replace />} />
+          <Route
+            path="privacy-policy"
+            element={
+              <LegalPage title="Privacy Policy">
+                <PrivacyPolicyContent />
+              </LegalPage>
+            }
+          />
+          <Route
+            path="terms"
+            element={
+              <LegalPage title="Terms & Conditions">
+                <TermsAndConditionsContent />
+              </LegalPage>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -59,6 +59,7 @@ export const DEFAULT_SOURCE_LABELS = {
   'finance-calculator': 'Finance Calculator',
   'homepage-calculator': 'Homepage Calculator',
   'consultation-modal': 'Consultation Modal',
+  'landing-3d-consultation': 'Free 3D Landing Page',
   'partner-form': 'Partner Form',
 }
 
