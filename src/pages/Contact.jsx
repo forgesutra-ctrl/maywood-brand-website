@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase'
 import { isValidEmail } from '../lib/validation'
 import { track } from '../utils/tracking'
 import { SOCIAL } from '../config/social'
+import { EXPERIENCE_CENTERS, telHref } from '../config/experienceCenters'
 
 const fieldClassDark =
   'w-full border-b border-white/25 bg-transparent py-2 font-body text-[15px] text-brand-ivory outline-none transition-colors placeholder:text-brand-mist-light/50 focus:border-brand-brass'
@@ -107,6 +108,31 @@ export default function Contact() {
                   34, 4th Cross Rd, RR Nagar via Uttarahalli Main Rd, Vaddara Palya, Kodipur, Bengaluru – 560061
                 </span>
               </li>
+            </ul>
+
+            <p className="mt-10 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-brass">
+              Experience Centers
+            </p>
+            <ul className="mt-4 max-w-md space-y-6">
+              {EXPERIENCE_CENTERS.map(({ name, address, phone, directionsUrl }) => (
+                <li key={name}>
+                  <p className="font-display text-[18px] font-normal leading-snug text-brand-ivory">{name}</p>
+                  <p className="mt-1 font-body text-[14px] font-normal leading-relaxed text-brand-mist-light">{address}</p>
+                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-body text-[14px]">
+                    <a href={telHref(phone)} className="text-brand-ivory hover:text-brand-brass-light">
+                      {phone}
+                    </a>
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-brass hover:text-brand-brass-light"
+                    >
+                      Get Directions
+                    </a>
+                  </div>
+                </li>
+              ))}
             </ul>
 
             <p className="mt-10 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-brass">

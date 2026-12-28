@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, X } from 'lucide-react'
 import { saveConsultationBooking } from '../utils/adminDataStore'
 import { isValidEmail } from '../lib/validation'
 import { track } from '../utils/tracking'
+import { EXPERIENCE_CENTERS } from '../config/experienceCenters'
 
 const TIME_SLOTS = [
   '10:00 AM – 11:00 AM',
@@ -16,8 +17,7 @@ const TIME_SLOTS = [
 ]
 
 const CENTERS = [
-  'Koramangala Experience Center',
-  'Whitefield Experience Center',
+  ...EXPERIENCE_CENTERS.map(({ name }) => name),
   "I'd prefer a home visit",
 ]
 

@@ -179,7 +179,7 @@ export default function Footer() {
       <div className="border-t border-[rgba(184,150,90,0.15)]">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-5 py-6 md:px-8 lg:px-10">
           <p className="text-center font-body text-[12px] text-brand-mist md:text-left">
-            © 2026 Maywood Interiors Private Limited. All rights reserved. | GST: [ADD GST NUMBER]
+            © 2026 Maywood Interiors Private Limited. All rights reserved. | GST: 29AASCM5402F1ZA
           </p>
           <div className="flex justify-center md:justify-end">
             <Link

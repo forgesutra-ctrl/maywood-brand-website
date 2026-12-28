@@ -8,6 +8,7 @@ import AnimatedText from '../components/ui/AnimatedText'
 import { buttonClasses } from '../lib/buttonStyles'
 import { supabase } from '../lib/supabase'
 import { track } from '../utils/tracking'
+import { EXPERIENCE_CENTERS, telHref } from '../config/experienceCenters'
 
 const MotionLink = motion(Link)
 const tapTransition = { type: 'tween', duration: 0.15, ease: [0.16, 1, 0.3, 1] }
@@ -28,28 +29,12 @@ const heroStripItems = [
   },
 ]
 
-const RR_NAGAR = {
-  mapEmbedSrc:
-    'https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s34+4th+Cross+Rd+Uttarahalli+Main+Rd+Vaddara+Palya+Kodipur+Bengaluru+Karnataka+560061',
-}
-
-const LIVE_EXPERIENCE_CENTER = {
-  name: "Rajarajeshwari Nagar Experience Center",
-  address:
-    '34, 4th Cross Rd, RR Nagar via Uttarahalli Main Rd, Vaddara Palya, Kodipur, Bengaluru – 560061',
-  phone: '+91 96069 77677',
-  directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Maywood+Interiors+Kodipur+Bengaluru',
-  bookTo: '/instant-quote',
-}
-
 const COMING_SOON_CENTERS = [
-  'Whitefield',
   'Sarjapur',
   'Electronic City',
   'Hebbal',
   'HRBR Layout',
   'Bannerghatta Road',
-  'HSR / Bellandur',
   'Hosur',
   'Mysore',
 ]
@@ -254,40 +239,45 @@ export default function ExperienceCenters() {
           </p>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
-            <div className="flex flex-col rounded-[12px] border-[1.5px] border-[#B8965A] bg-white p-6 shadow-[0_12px_40px_-20px_rgba(28,25,21,0.2)] sm:p-7">
-              <span className="inline-flex w-fit rounded-sm bg-[#B8965A] px-3 py-1.5 font-body text-[10px] font-bold uppercase tracking-[0.2em] text-[#1a1612]">
-                Live
-              </span>
-              <h3 className="mt-4 font-display text-[clamp(22px,2.5vw,26px)] font-normal leading-snug text-brand-charcoal">
-                {LIVE_EXPERIENCE_CENTER.name}
-              </h3>
-              <p className="mt-3 font-body text-[14px] font-normal leading-[1.65] text-brand-charcoal">
-                {LIVE_EXPERIENCE_CENTER.address}
-              </p>
-              <a
-                href={`tel:${LIVE_EXPERIENCE_CENTER.phone.replace(/\s/g, '')}`}
-                className="mt-3 font-body text-[15px] font-semibold text-brand-charcoal hover:text-[#B8965A]"
+            {EXPERIENCE_CENTERS.map((center) => (
+              <div
+                key={center.name}
+                className="flex flex-col rounded-[12px] border-[1.5px] border-[#B8965A] bg-white p-6 shadow-[0_12px_40px_-20px_rgba(28,25,21,0.2)] sm:p-7"
               >
-                {LIVE_EXPERIENCE_CENTER.phone}
-              </a>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <span className="inline-flex w-fit rounded-sm bg-[#B8965A] px-3 py-1.5 font-body text-[10px] font-bold uppercase tracking-[0.2em] text-[#1a1612]">
+                  Live
+                </span>
+                <h3 className="mt-4 font-display text-[clamp(22px,2.5vw,26px)] font-normal leading-snug text-brand-charcoal">
+                  {center.name}
+                </h3>
+                <p className="mt-3 font-body text-[14px] font-normal leading-[1.65] text-brand-charcoal">
+                  {center.address}
+                </p>
                 <a
-                  href={LIVE_EXPERIENCE_CENTER.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={['inline-flex text-center', buttonClasses('ctaSecondary')].join(' ')}
+                  href={telHref(center.phone)}
+                  className="mt-3 font-body text-[15px] font-semibold text-brand-charcoal hover:text-[#B8965A]"
                 >
-                  Get Directions
+                  {center.phone}
                 </a>
-                <Link
-                  to={LIVE_EXPERIENCE_CENTER.bookTo}
-                  onClick={() => track.quoteClick()}
-                  className={['inline-flex text-center', buttonClasses('ctaPrimary')].join(' ')}
-                >
-                  Book a Visit
-                </Link>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <a
+                    href={center.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={['inline-flex text-center', buttonClasses('ctaSecondary')].join(' ')}
+                  >
+                    Get Directions
+                  </a>
+                  <Link
+                    to="/instant-quote"
+                    onClick={() => track.quoteClick()}
+                    className={['inline-flex text-center', buttonClasses('ctaPrimary')].join(' ')}
+                  >
+                    Book a Visit
+                  </Link>
+                </div>
               </div>
-            </div>
+            ))}
 
             {COMING_SOON_CENTERS.map((area) => (
               <div
@@ -318,15 +308,21 @@ export default function ExperienceCenters() {
             <ExperienceCenterPhotoGallery />
           </div>
 
-          <div className="mx-auto mt-16 max-w-[1400px]">
-            <iframe
-              title="RR Nagar Experience Center on Google Maps"
-              src={RR_NAGAR.mapEmbedSrc}
-              className="h-[300px] w-full rounded-sm border-0 md:h-[450px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="mx-auto mt-16 grid max-w-[1400px] grid-cols-1 gap-8 lg:grid-cols-3">
+            {EXPERIENCE_CENTERS.map(({ name, mapEmbedSrc, mapNote }) => (
+              <div key={name}>
+                <h3 className="font-display text-[20px] font-normal leading-snug text-brand-charcoal">{name}</h3>
+                <iframe
+                  title={`${name} on Google Maps`}
+                  src={mapEmbedSrc}
+                  className="mt-4 h-[300px] w-full rounded-sm border-0 md:h-[400px]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                {mapNote ? <p className="mt-2 font-body text-[13px] text-brand-mist">{mapNote}</p> : null}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -446,7 +442,11 @@ export default function ExperienceCenters() {
                     required
                   >
                     <option value="">Select center</option>
-                    <option value="Rajarajeshwari Nagar Experience Center">Rajarajeshwari Nagar Experience Center</option>
+                    {EXPERIENCE_CENTERS.map(({ name }) => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label className="block">
