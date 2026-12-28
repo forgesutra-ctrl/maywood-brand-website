@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/free-3d-consultation",
+      "destination": "/free-3d-consultation/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
