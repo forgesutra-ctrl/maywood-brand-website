@@ -1,4 +1,4 @@
-/** Booking form and 3D room preview for /free-3d-consultation (standalone page, no React). */
+/** Booking form and 3D room preview for /free-3d-consultation (standalone page, no React). Styled with the main site's Tailwind tokens. */
 import { track } from '../utils/tracking'
 
 const PLACES = {
@@ -141,3 +141,9 @@ function showRoom(view, tier = room.dataset.tier) {
 }
 $$('.seg').forEach((b) => b.addEventListener('click', () => showRoom(b.dataset.view)))
 $$('.tier').forEach((b) => b.addEventListener('click', () => showRoom('3d', b.dataset.tier)))
+const whatsappButton = $('[data-whatsapp]')
+whatsappButton.addEventListener('click', () => track.whatsappClick())
+// On phones the floating button would sit on top of the form, so hide it while the form is on screen.
+new IntersectionObserver(([entry]) => {
+  whatsappButton.dataset.nearForm = String(entry.isIntersecting)
+}).observe($('#book'))
