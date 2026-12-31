@@ -1,10 +1,14 @@
 /** Booking form and 3D room preview for /free-3d-consultation (standalone page, no React). Styled with the main site's Tailwind tokens. */
 import { track } from '../utils/tracking'
 
+/** Maywood's Google Apps Script web app: adds one row per booking to the team's Google Sheet. */
+const SHEET_URL =
+  'https://script.google.com/macros/s/AKfycbxEezpn8CBI_lz0YT4KehdkUu-oIOIA_76D9t3FYc3_Ep0lkjPkZhWPI5Di4cgzvm-2/exec'
+
 const PLACES = {
   ban: { name: 'Banashankari', whatsapp: '919606977677' },
   hsr: { name: 'HSR Layout', whatsapp: '919686659524' },
-  whi: { name: 'Whitefield', whatsapp: '916366366642' },
+  whi: { name: 'Whitefield', whatsapp: '919606977677' },
   onl: { name: 'Online', whatsapp: '919606977677' },
 }
 
@@ -48,7 +52,18 @@ async function saveLead(lead) {
   }
 }
 
-function send() {
+/** `no-cors` hides the response, so the page can't tell whether the sheet accepted the row. */
+async function sendToSheet(lead) {
+  try {
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(lead) })
+  } catch (err) {
+    console.error('[Maywood] Could not send lead to Google Sheet:', err)
+  }
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function send() {
   const name = $('[name="name"]').value.trim()
   const digits = $('[name="phone"]').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '')
   const offers = $('[name="ok2"]').checked ? 'Yes' : 'No'
@@ -58,23 +73,27 @@ function send() {
   if (!$('[name="ok1"]').checked) return setText('err', 'Tick the first box so we can contact you about your slot.')
 
   const place = PLACES[answers.place]
-  const message = [
-    `New 3D consultation request (${place.name})`,
-    `Name: ${name}`,
-    `WhatsApp: ${digits}`,
-    `Home: ${answers.home}`,
-    `Start: ${answers.when}`,
-    `Budget: ${answers.budget}`,
-    `Offers and updates: ${offers}`,
-  ].join('\n')
+  const where = answers.place === 'onl' ? 'online' : `at ${place.name}`
+  const message =
+    `Hi, I'm ${name}. I'd like a free 3D consultation ${where}. ` +
+    `Home: ${answers.home}, timeline: ${answers.when}, budget: ${answers.budget}.`
   const waUrl = `https://wa.me/${place.whatsapp}?text=${encodeURIComponent(message)}`
 
   setText('name', name)
   $('[data-wa]').href = waUrl
   showStep(4)
-  window.open(waUrl, '_blank')
 
   const from = campaign()
+  const sheetSaved = sendToSheet({
+    name,
+    phone: digits,
+    centre: place.name,
+    home: answers.home,
+    timeline: answers.when,
+    budget: answers.budget,
+    offers,
+    campaign: from,
+  })
   void saveLead({
     name,
     phone: `+91${digits}`,
@@ -91,6 +110,10 @@ function send() {
     source: 'landing-3d-consultation',
   })
   track.formSubmit('landing_3d_consultation')
+
+  // Apps Script can be slow. Don't hold the visitor up: the request carries on after the page changes.
+  await Promise.race([sheetSaved, wait(2500)])
+  window.location.href = waUrl
 }
 
 const actions = {
